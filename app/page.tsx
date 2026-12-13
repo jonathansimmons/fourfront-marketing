@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Contours } from "@/components/contours";
 import { Cta } from "@/components/cta";
 import { Faq } from "@/components/faq";
-import { MarkMosaic } from "@/components/mark-mosaic";
-import { Media } from "@/components/media";
-import { Button, Eyebrow, Lines, SectionHead, accentBg, accentText } from "@/components/ui";
-import { clients, elements, faqs, journey, practices, site, work } from "@/lib/content";
+import { ElementsAssemble } from "@/components/home/elements-assemble";
+import { Hero } from "@/components/home/hero";
+import { JourneyRoute } from "@/components/home/journey-route";
+import { WorkStrip } from "@/components/home/work-strip";
+import { Eyebrow, SectionHead, accentBg, accentText } from "@/components/ui";
+import { clients, faqs, practices, site } from "@/lib/content";
 
 export default function Home() {
   return (
@@ -15,9 +16,9 @@ export default function Home() {
       <Marquee />
       <Thesis />
       <Practices />
-      <SelectedWork />
-      <Elements />
-      <Journey />
+      <WorkStrip />
+      <ElementsAssemble />
+      <JourneyRoute />
       <Founder />
       <section className="bg-paper py-24 sm:py-32">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12">
@@ -34,46 +35,6 @@ export default function Home() {
       </section>
       <Cta />
     </>
-  );
-}
-
-function Hero() {
-  return (
-    <section className="grain relative overflow-hidden bg-ink text-bone">
-      <Contours className="absolute inset-0 h-full w-full text-teal/20" />
-      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" />
-      <div className="relative mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-5 pt-32 pb-12 sm:px-8 sm:pb-16">
-        <Eyebrow className="text-gold">
-          Creative studio<span className="hidden sm:inline"> · {site.locations.join(" ⇄ ")}</span>
-        </Eyebrow>
-        <Lines
-          className="display mt-6 text-[clamp(3.2rem,10.5vw,10rem)] leading-[0.88] tracking-[-0.035em]"
-          lines={[
-            "Take your story",
-            <>
-              into <em className="wonk text-gold italic">uncharted</em>
-            </>,
-            "territory.",
-          ]}
-        />
-        <div className="mt-12 grid items-end gap-10 lg:mt-16 lg:grid-cols-12">
-          <div className="lg:col-span-5" data-reveal style={{ ["--d" as string]: "450ms" }}>
-            <p className="text-lg leading-relaxed text-bone/80 sm:text-xl">
-              Fourfront makes film, motion, and immersive experiences for organizations with something to say, and helps their creative teams keep making great work.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button href="/contact">Start a project</Button>
-              <Button href="/work" variant="ghost">
-                See the work
-              </Button>
-            </div>
-          </div>
-          <div className="lg:col-span-7 lg:-mt-44 lg:pl-6 xl:-mt-56">
-            <MarkMosaic />
-          </div>
-        </div>
-      </div>
-    </section>
   );
 }
 
@@ -161,94 +122,6 @@ function Practices() {
             </article>
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
-
-function SelectedWork() {
-  return (
-    <section className="bg-ink py-24 text-bone sm:py-32">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHead eyebrow="Selected work" title="Proof, not promises." />
-          <Link href="/work" className="text-sm font-semibold text-gold underline decoration-2 underline-offset-4">
-            All case studies →
-          </Link>
-        </div>
-        <div className="mt-16 space-y-24 sm:space-y-32">
-          {work.map((w, i) => (
-            <Link key={w.slug} href={`/work/${w.slug}`} className="group grid items-center gap-8 lg:grid-cols-12 lg:gap-12" data-reveal>
-              <div className={`relative aspect-[16/10] overflow-hidden bg-ink-2 lg:col-span-7 ${i % 2 ? "leaf-r lg:order-2" : "leaf"}`}>
-                <Media media={w.cover} sizes="(min-width:1024px) 58vw, 100vw" className="transition duration-1000 group-hover:scale-105" />
-                <span className={`absolute top-4 left-4 eyebrow rounded-full ${accentBg[w.accent]} px-3 py-1.5 text-[0.62rem] text-ink`}>{w.disciplines[0]}</span>
-              </div>
-              <div className="lg:col-span-5">
-                <p className="eyebrow text-bone/50">
-                  {w.client} · {w.years}
-                </p>
-                <h3 className="display mt-3 text-4xl transition group-hover:text-gold sm:text-5xl">{w.title}</h3>
-                <p className="mt-4 text-lg text-bone/70">{w.summary}</p>
-                <div className="mt-8 flex items-baseline gap-4 border-t border-white/10 pt-6">
-                  <span className={`display shrink-0 text-4xl whitespace-nowrap sm:text-6xl ${accentText[w.accent]}`}>{w.stat.value}</span>
-                  <span className="max-w-[16rem] text-sm text-bone/60">{w.stat.label}</span>
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Elements() {
-  return (
-    <section className="relative overflow-hidden bg-paper py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionHead
-          eyebrow="The four elements"
-          title={
-            <>
-              Four standards. <span className="text-navy/60">Every project.</span>
-            </>
-          }
-          intro="It’s in our name. Every piece of work that moves people balances the same four elements, and we hold every project to all of them."
-        />
-        <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {elements.map((e, i) => (
-            <article key={e.name} data-reveal style={{ ["--d" as string]: `${i * 100}ms` }} className="group relative flex min-h-[22rem] flex-col overflow-hidden rounded-2xl bg-bone p-7 ring-1 ring-ink/5">
-              <span className={`absolute inset-x-0 bottom-0 h-1.5 ${accentBg[e.accent]} origin-left transition-all duration-700 group-hover:h-full`} />
-              <div className="relative flex flex-1 flex-col">
-                <span className="eyebrow text-ink/50">0{i + 1}</span>
-                <h3 className="display mt-10 text-4xl">{e.name}</h3>
-                <p className="display mt-2 text-lg text-ink/70 italic">{e.line}</p>
-                <p className="mt-4 text-[0.95rem] leading-relaxed text-ink/70 transition group-hover:text-ink">{e.body}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Journey() {
-  return (
-    <section className="grain relative overflow-hidden bg-ink py-24 text-bone sm:py-32">
-      <Contours className="absolute inset-0 h-full w-full text-violet/20" seed={21} peaks={[[200, 200, 18]]} />
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionHead eyebrow="How we work" title="The creative journey." intro="Every engagement, whether it’s a film or a workflow overhaul, follows the same route." />
-        <ol className="relative mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          <span aria-hidden="true" className="absolute top-6 right-0 left-0 hidden border-t border-dashed border-bone/25 lg:block" />
-          {journey.map((j, i) => (
-            <li key={j.step} data-reveal style={{ ["--d" as string]: `${i * 120}ms` }} className="relative">
-              <span className={`relative grid size-12 place-items-center rounded-full ${accentBg[elements[i].accent]} font-mono text-sm font-semibold text-ink`}>0{i + 1}</span>
-              <h3 className="display mt-6 text-3xl">{j.step}</h3>
-              <p className="mt-3 text-bone/70">{j.body}</p>
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   );

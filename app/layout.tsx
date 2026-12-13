@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Geist_Mono, Inter_Tight } from "next/font/google";
 import { Footer } from "@/components/footer";
+import { Cursor } from "@/components/fx/cursor";
+import { SmoothScroll } from "@/components/fx/smooth-scroll";
+import { PageTransitions } from "@/components/fx/transitions";
 import { Header } from "@/components/header";
 import { JsonLd } from "@/components/json-ld";
 import { RevealObserver } from "@/components/reveal-observer";
@@ -79,6 +82,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <RevealObserver />
+        <SmoothScroll />
+        <PageTransitions />
+        <Cursor />
         <JsonLd data={structured} />
       </body>
     </html>

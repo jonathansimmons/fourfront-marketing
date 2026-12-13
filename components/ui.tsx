@@ -33,7 +33,7 @@ export function Eyebrow({ children, className = "" }: { children: React.ReactNod
 /** Masked line-by-line headline reveal. */
 export function Lines({ lines, as: Tag = "h1", className = "", delay = 0 }: { lines: React.ReactNode[]; as?: "h1" | "h2" | "p"; className?: string; delay?: number }) {
   return (
-    <Tag data-reveal className={className} style={{ opacity: 1, transform: "none" }}>
+    <Tag data-reveal className={className} style={{ opacity: 1, transform: "none", clipPath: "none" }}>
       {lines.map((l, i) => (
         <span key={i} className="mask-line">
           <span style={{ ["--d" as string]: `${delay + i * 110}ms` }}>{l}</span>

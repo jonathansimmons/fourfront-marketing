@@ -88,17 +88,38 @@
   }
 }
 
-/* Scroll reveal */
+/* Hero title waits for GSAP; the boot script drops data-js if JS never runs. */
+[data-js] [data-hero-title] {
+  visibility: hidden;
+}
+.uncharted .ch {
+  animation: wonk 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -0.22s);
+}
+@keyframes wonk {
+  0%,
+  100% {
+    font-variation-settings: "wght" 300, "SOFT" 100, "WONK" 1;
+  }
+  50% {
+    font-variation-settings: "wght" 800, "SOFT" 0, "WONK" 1;
+  }
+}
+
+/* Scroll reveal: a wipe, not a fade */
 /* Hidden only once JS is confirmed running (see layout), so content never depends on it. */
 [data-js] [data-reveal]:not([data-in]) {
+  /* Partial clip: IntersectionObserver ignores fully clipped targets. */
   opacity: 0;
-  transform: translateY(28px);
+  clip-path: inset(55% -30% -30% -30%);
+  transform: translateY(60px);
 }
 [data-reveal] {
-  transform: translateY(28px);
+  clip-path: inset(-30% -30% -30% -30%);
   transition:
-    opacity 900ms var(--ease-out-expo),
-    transform 1100ms var(--ease-out-expo);
+    opacity 500ms ease-out,
+    clip-path 1300ms var(--ease-out-expo),
+    transform 1300ms var(--ease-out-expo);
   transition-delay: var(--d, 0ms);
 }
 .mask-line {
@@ -123,6 +144,7 @@
   [data-reveal],
   .mask-line > span {
     opacity: 1 !important;
+    clip-path: none !important;
     transform: none !important;
     transition: none !important;
   }

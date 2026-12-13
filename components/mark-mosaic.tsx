@@ -58,12 +58,12 @@ const tiles: Tile[] = [
 export function MarkMosaic({ className = "" }: { className?: string }) {
   return (
     <div className={`relative aspect-[64/30.66] ${className}`}>
-      {tiles.map((t, i) => (
+      {tiles.map((t) => (
         <Link
           key={t.label}
           href={t.href}
-          data-reveal
-          style={{ ...t.style, borderRadius: t.radius, ["--d" as string]: `${300 + i * 120}ms` }}
+          data-cursor="View"
+          style={{ ...t.style, borderRadius: t.radius }}
           className="group absolute overflow-hidden bg-ink-2 shadow-[0_30px_80px_-30px_rgba(0,0,0,.6)] [transform:translateZ(0)]"
         >
           {t.media.video ? (

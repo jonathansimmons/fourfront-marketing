@@ -16,7 +16,7 @@ export function Vimeo({ id, hash, title, poster }: { id: string; hash: string; t
           className="absolute inset-0 h-full w-full"
         />
       ) : (
-        <button type="button" onClick={() => setOn(true)} className="group absolute inset-0 h-full w-full text-left">
+        <button type="button" data-cursor="Play" onClick={() => setOn(true)} className="group absolute inset-0 h-full w-full text-left">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover opacity-70 transition duration-700 group-hover:scale-105 group-hover:opacity-90" />
           <span className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
