@@ -54,9 +54,24 @@ export const elements: { name: string; accent: Accent; line: string; body: strin
   },
 ];
 
+export type Media =
+  | { kind: "image"; src: string; alt: string; w: number; h: number }
+  | { kind: "video"; src: string; poster: string; alt: string; w: number; h: number };
+
+const img = (src: string, alt: string, w: number, h: number): Media => ({ kind: "image", src, alt, w, h });
+const vid = (base: string, alt: string, w = 720, h = 405): Media => ({
+  kind: "video",
+  src: `${base}.mp4`,
+  poster: `${base}.jpg`,
+  alt,
+  w,
+  h,
+});
+
+
 /* ---------------------------------------------------------------- Services */
 
-export type Service = { slug: string; name: string; summary: string; body: string; deliverables: string[] };
+export type Service = { slug: string; name: string; summary: string; body: string; deliverables: string[]; media: Media };
 export type Practice = {
   id: "create" | "consult";
   name: string;
@@ -79,6 +94,7 @@ export const practices: Practice[] = [
     services: [
       {
         slug: "film-and-motion",
+        media: vid("/media/work/taras/loop-projection", "Projected light on layered fabric during a film shoot"),
         name: "Film & Motion",
         summary: "Narrative, documentary, commercial, animated, or a hybrid of all of them.",
         body: "There are endless ways to put an idea on a screen, and we can deliver any of them. Testimony films, brand spots, training content, title sequences, and motion packages that hold up from a phone screen to an arena LED wall.",
@@ -86,6 +102,7 @@ export const practices: Practice[] = [
       },
       {
         slug: "experiential-design",
+        media: vid("/media/work/arc/loop-facade", "Projection mapping across a venue facade at night"),
         name: "Environmental & Experiential",
         summary: "Spaces, installations, and projection mapping that immerse people in your story.",
         body: "Static spaces and dynamic, interactive multimedia experiences, built on screen and fabrication technology at any scale. Permanent or temporary, we design rooms people remember.",
@@ -93,6 +110,7 @@ export const practices: Practice[] = [
       },
       {
         slug: "communication-development",
+        media: img("/media/work/adeption/hero.webp", "A geometric brand pattern system", 2165, 1070),
         name: "Brand & Campaign",
         summary: "Clarity about who you are, then a campaign that says it out loud.",
         body: "Whether it’s a whole brand or a single campaign, we help you know yourself and your vision better, then give that vision a direction and a system to grow from.",
@@ -111,6 +129,7 @@ export const practices: Practice[] = [
     services: [
       {
         slug: "outsourcing-strategy",
+        media: img("/media/timeline.webp", "An edit timeline on a studio monitor", 2400, 1600),
         name: "Outsourcing Strategy",
         summary: "Know what to keep in-house, what to outsource, and how to do both well.",
         body: "Outsourcing creative work well can stretch a budget much further than hiring in-house. We learn your goals, map your budget to the deliverables that serve them, and walk you through the legal side, best practices, and fair expectations.",
@@ -118,6 +137,7 @@ export const practices: Practice[] = [
       },
       {
         slug: "creative-direction",
+        media: img("/media/interview-set.webp", "An interview set lit and ready for filming", 2000, 1333),
         name: "For-Hire Creative Direction",
         summary: "A seasoned creative director on retainer or per project.",
         body: "Creative work is hard. We direct the process and manage workflow for you, with your in-house team or our network of contractors, so projects of any scale feel like they came from your own team.",
@@ -125,6 +145,7 @@ export const practices: Practice[] = [
       },
       {
         slug: "workflow-optimization",
+        media: img("/media/edit-bay.webp", "A studio edit bay at night", 2000, 1333),
         name: "Workflow Optimization",
         summary: "Green lights, red flags, and what to do next.",
         body: "Workflow is the best tool you have for protecting your creative culture. We spend a day with your team, deliver a report of specific action steps, and come back six to eight weeks later to see what’s working, what’s not, and what’s next.",
@@ -142,10 +163,6 @@ export const journey = [
 ];
 
 /* -------------------------------------------------------------------- Work */
-
-export type Media =
-  | { kind: "image"; src: string; alt: string; w: number; h: number }
-  | { kind: "video"; src: string; poster: string; alt: string; w: number; h: number };
 
 export type CaseStudy = {
   slug: string;
@@ -166,16 +183,6 @@ export type CaseStudy = {
   vimeo?: { id: string; hash: string; title: string; poster: string }[];
   gallery: Media[];
 };
-
-const img = (src: string, alt: string, w: number, h: number): Media => ({ kind: "image", src, alt, w, h });
-const vid = (base: string, alt: string, w = 720, h = 405): Media => ({
-  kind: "video",
-  src: `${base}.mp4`,
-  poster: `${base}.jpg`,
-  alt,
-  w,
-  h,
-});
 
 export const work: CaseStudy[] = [
   {

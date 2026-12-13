@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Cta } from "@/components/cta";
 import { Mark } from "@/components/logo";
-import { Button, Eyebrow, PageHero, accentBg } from "@/components/ui";
+import { Button, Eyebrow, accentBg } from "@/components/ui";
+import { UnboxHero } from "@/components/unbox-hero";
 import { elements, site } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -22,7 +23,7 @@ const principles = [
 export default function About() {
   return (
     <>
-      <PageHero eyebrow="The studio" title={["There is", <em key="a" className="wonk text-gold italic">no box.</em>]} intro="Our work takes many forms, but it’s all done to the same standard. We start every project from boundless potential and work toward the best answer for that opportunity." />
+      <UnboxHero intro="Our work takes many forms, but it’s all done to the same standard. We start every project from boundless potential and work toward the best answer for that opportunity." />
 
       <section className="bg-paper py-24 sm:py-32">
         <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-12">

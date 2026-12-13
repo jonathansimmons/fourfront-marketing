@@ -106,6 +106,13 @@
   }
 }
 
+@keyframes fadeup {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
 /* Scroll reveal: a wipe, not a fade */
 /* Hidden only once JS is confirmed running (see layout), so content never depends on it. */
 [data-js] [data-reveal]:not([data-in]) {

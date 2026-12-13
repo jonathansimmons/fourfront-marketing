@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Cta } from "@/components/cta";
+import { ServiceScroller } from "@/components/service-scroller";
 import { JsonLd } from "@/components/json-ld";
 import { Eyebrow, PageHero, accentBg, accentText } from "@/components/ui";
 import { journey, practices, site } from "@/lib/content";
@@ -13,12 +13,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/services" },
 };
 
-const photos = { create: "/media/stage-led.webp", consult: "/media/edit-bay.webp" } as const;
 
 export default function Services() {
   return (
     <>
       <PageHero
+        seed={29}
         eyebrow="Services"
         title={["There’s no shortcut", "to resonating."]}
         intro="Whatever the feeling (joy, urgency, heartbreak, motivation), it’s never an accident. It comes from vision and expertise working together. We bring the expertise two ways."
@@ -48,37 +48,9 @@ export default function Services() {
                   {p.intro}
                 </p>
               </div>
-              <div className="lg:col-span-5" data-reveal style={{ ["--d" as string]: "200ms" }}>
-                <div className={`relative aspect-[4/3] overflow-hidden bg-ink ${pi ? "leaf-r" : "leaf"}`}>
-                  <Image src={photos[p.id]} alt="" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
-                  <span className={`absolute inset-0 ${accentBg[p.accent]} opacity-25 mix-blend-multiply`} />
-                </div>
-              </div>
             </div>
 
-            <div className="mt-16 divide-y divide-ink/15 border-y border-ink/15">
-              {p.services.map((s, i) => (
-                <article key={s.slug} id={s.slug} className="grid scroll-mt-28 gap-6 py-12 lg:grid-cols-12" data-reveal>
-                  <div className="lg:col-span-4">
-                    <span className={`eyebrow ${accentText[p.accent] === "text-gold" ? "text-navy/60" : "text-ink/50"}`}>
-                      {pi + 1}.{i + 1}
-                    </span>
-                    <h3 className="display mt-2 text-3xl sm:text-4xl">{s.name}</h3>
-                  </div>
-                  <div className="lg:col-span-5">
-                    <p className="display text-xl text-ink/90 italic">{s.summary}</p>
-                    <p className="mt-4 leading-relaxed text-ink/70">{s.body}</p>
-                  </div>
-                  <ul className="flex flex-wrap content-start gap-2 lg:col-span-3">
-                    {s.deliverables.map((d) => (
-                      <li key={d} className="rounded-full border border-ink/15 bg-bone/60 px-3 py-1.5 text-sm text-ink/75">
-                        {d}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
+            <ServiceScroller practice={p} index={pi} />
           </div>
         </section>
       ))}

@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Cta } from "@/components/cta";
 import { JsonLd } from "@/components/json-ld";
+import { Terrain } from "@/components/fx/terrain";
+import { CountUp, ExpandMedia, Parallax } from "@/components/fx/scroll-fx";
 import { Media } from "@/components/media";
 import { Vimeo } from "@/components/vimeo";
 import { Eyebrow, Lines, accentBg, accentText } from "@/components/ui";
@@ -38,6 +40,8 @@ export default async function CaseStudyPage({ params }: Props) {
   return (
     <article>
       <header className="grain relative overflow-hidden bg-ink pt-36 text-bone sm:pt-44">
+        <Terrain className="absolute inset-x-0 top-0 h-[85vh] w-full" seed={idx * 7 + 3} />
+        <div className="absolute inset-x-0 top-[55vh] h-[30vh] bg-gradient-to-b from-transparent to-ink" />
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
           <nav aria-label="Breadcrumb" className="eyebrow text-bone/50">
             <Link href="/work" className="hover:text-gold">
@@ -63,12 +67,9 @@ export default async function CaseStudyPage({ params }: Props) {
             ))}
           </dl>
         </div>
-        <div className="relative mx-auto mt-14 max-w-[1600px] px-3 sm:px-5">
-          <div className="leaf relative aspect-[16/9] overflow-hidden bg-ink-2" data-reveal>
-            <Media media={w.hero} priority sizes="100vw" />
-          </div>
-        </div>
-        <div className="h-16 bg-paper" style={{ marginTop: "-4rem" }} />
+        <ExpandMedia className="relative mt-14 aspect-[16/9] max-h-[100svh] w-full bg-ink-2">
+          <Media media={w.hero} priority sizes="100vw" />
+        </ExpandMedia>
       </header>
 
       <section className="bg-paper py-20 sm:py-28">
@@ -79,7 +80,7 @@ export default async function CaseStudyPage({ params }: Props) {
               <ul className="mt-6 space-y-6">
                 {w.outcomes.map((o) => (
                   <li key={o.label} className="border-t border-ink/15 pt-4" data-reveal>
-                    <span className={`display block text-5xl ${w.accent === "gold" ? "text-navy" : "text-ink"}`}>{o.value}</span>
+                    <CountUp value={o.value} className="display block text-6xl tracking-tight text-ink" />
                     <span className="mt-1 block text-ink/65">{o.label}</span>
                   </li>
                 ))}
@@ -114,12 +115,14 @@ export default async function CaseStudyPage({ params }: Props) {
           <Eyebrow className="text-navy/70">Behind the scenes</Eyebrow>
           <div className="mt-10 columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
             {w.gallery.map((m, i) => (
-              <figure key={m.src + i} data-reveal style={{ ["--d" as string]: `${(i % 3) * 90}ms` }} className="break-inside-avoid overflow-hidden rounded-xl bg-ink">
-                <div style={{ aspectRatio: `${m.w} / ${m.h}` }}>
-                  <Media media={m} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" />
-                </div>
-                <figcaption className="sr-only">{m.alt}</figcaption>
-              </figure>
+              <Parallax key={m.src + i} speed={[0.06, 0.16, 0.1][i % 3]} className="break-inside-avoid">
+                <figure data-reveal className="overflow-hidden rounded-xl bg-ink">
+                  <div style={{ aspectRatio: `${m.w} / ${m.h}` }} className="transition duration-700 hover:scale-[1.03]">
+                    <Media media={m} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" />
+                  </div>
+                  <figcaption className="sr-only">{m.alt}</figcaption>
+                </figure>
+              </Parallax>
             ))}
           </div>
         </div>

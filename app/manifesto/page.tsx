@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Contours } from "@/components/contours";
+import { ScrubText } from "@/components/fx/scroll-fx";
+import { Terrain } from "@/components/fx/terrain";
 import { Mark } from "@/components/logo";
-import { Button } from "@/components/ui";
+import { Button, Lines } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Manifesto: welcome to the Fourfront",
@@ -10,11 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/manifesto" },
 };
 
-const P = ({ children, d = 0 }: { children: React.ReactNode; d?: number }) => (
-  <p data-reveal style={{ ["--d" as string]: `${d}ms` }} className="text-xl leading-[1.7] text-bone/80 sm:text-2xl sm:leading-[1.65]">
-    {children}
-  </p>
-);
+const P = ({ children }: { children: React.ReactNode }) => <ScrubText className="text-xl leading-[1.7] text-bone sm:text-2xl sm:leading-[1.65]">{children}</ScrubText>;
 
 const Pull = ({ children }: { children: React.ReactNode }) => (
   <blockquote data-reveal className="display my-6 border-l-2 border-gold pl-6 text-[clamp(1.9rem,4vw,3rem)] leading-[1.1] text-bone italic">
@@ -24,13 +21,15 @@ const Pull = ({ children }: { children: React.ReactNode }) => (
 
 export default function Manifesto() {
   return (
-    <article className="grain relative overflow-hidden bg-ink text-bone">
-      <Contours className="absolute inset-x-0 top-0 h-[140vh] w-full text-teal/15" seed={5} peaks={[[720, 380, 30]]} />
+    <article className="grain relative bg-ink text-bone">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="sticky top-0 h-[100svh] w-full opacity-70">
+          <Terrain className="h-full w-full" seed={61} />
+        </div>
+      </div>
       <div className="relative mx-auto max-w-3xl px-5 pt-40 pb-32 sm:px-8 sm:pt-52">
         <p className="eyebrow text-gold">Manifesto</p>
-        <h1 data-reveal className="display mt-6 text-[clamp(3rem,9vw,7rem)] leading-[0.92]">
-          “There is nothing new under the sun.”
-        </h1>
+        <Lines lines={["“There is nothing", "new under the sun.”"]} className="display mt-6 text-[clamp(3rem,9vw,7rem)] leading-[0.92] tracking-[-0.03em]" />
         <div className="mt-16 space-y-8">
           <P>
             We know this, and yet we never stop looking for something new. Our minds long for a fresh take on the familiar. At its least productive, that looks like aimless scrolling: new, new, new, with no destination. At its best, it sends us out past the edge of the map to find a better answer than we could have imagined.

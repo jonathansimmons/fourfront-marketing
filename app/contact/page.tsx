@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact-form";
-import { Contours } from "@/components/contours";
+import { Terrain } from "@/components/fx/terrain";
 import { Faq } from "@/components/faq";
 import { JsonLd } from "@/components/json-ld";
 import { Eyebrow, Lines } from "@/components/ui";
@@ -17,7 +17,7 @@ export default function Contact() {
   return (
     <>
       <section className="grain relative overflow-hidden bg-ink pt-36 pb-24 text-bone sm:pt-44">
-        <Contours className="absolute inset-0 h-full w-full text-teal/15" seed={17} peaks={[[1250, 300, 24]]} />
+        <Terrain className="absolute inset-0 h-full w-full" seed={17} />
         <div className="relative mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Eyebrow className="text-gold">Start a project</Eyebrow>

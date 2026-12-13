@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Accent } from "@/lib/content";
-import { Contours } from "./contours";
+import { Terrain } from "./fx/terrain";
 
 export const accentBg: Record<Accent, string> = { teal: "bg-teal", gold: "bg-gold", violet: "bg-violet", coral: "bg-coral" };
 export const accentText: Record<Accent, string> = { teal: "text-teal", gold: "text-gold", violet: "text-violet", coral: "text-coral" };
@@ -30,26 +30,16 @@ export function Eyebrow({ children, className = "" }: { children: React.ReactNod
   );
 }
 
-/** Masked line-by-line headline reveal. */
-export function Lines({ lines, as: Tag = "h1", className = "", delay = 0 }: { lines: React.ReactNode[]; as?: "h1" | "h2" | "p"; className?: string; delay?: number }) {
-  return (
-    <Tag data-reveal className={className} style={{ opacity: 1, transform: "none", clipPath: "none" }}>
-      {lines.map((l, i) => (
-        <span key={i} className="mask-line">
-          <span style={{ ["--d" as string]: `${delay + i * 110}ms` }}>{l}</span>
-        </span>
-      ))}
-    </Tag>
-  );
-}
+import { KineticTitle as Lines } from "./fx/kinetic-title";
+export { Lines };
 
-export function PageHero({ eyebrow, title, intro, children }: { eyebrow: string; title: React.ReactNode[]; intro?: string; children?: React.ReactNode }) {
+export function PageHero({ eyebrow, title, intro, children, seed = 11 }: { eyebrow: string; title: React.ReactNode[]; intro?: string; children?: React.ReactNode; seed?: number }) {
   return (
     <section className="grain relative overflow-hidden bg-ink pt-40 pb-20 text-bone sm:pt-48 sm:pb-28">
-      <Contours className="absolute inset-0 h-full w-full text-teal/25" seed={11} />
+      <Terrain className="absolute inset-0 h-full w-full" seed={seed} />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <Eyebrow className="text-gold">{eyebrow}</Eyebrow>
-        <Lines lines={title} className="display mt-6 max-w-5xl text-[clamp(2.8rem,7.5vw,6.5rem)] leading-[0.95]" />
+        <Lines lines={title} className="display mt-6 max-w-5xl text-[clamp(2.8rem,7.5vw,6.5rem)] leading-[0.95] tracking-[-0.03em]" />
         {intro && (
           <p data-reveal style={{ ["--d" as string]: "350ms" }} className="mt-8 max-w-2xl text-lg text-bone/75 sm:text-xl">
             {intro}
