@@ -1,0 +1,9 @@
+project: fourfront_marketing
+
+env:
+  PORT: "{port}"
+
+commands:
+  setup:
+    - npm install --silent
+  start: npx next dev --port {port}

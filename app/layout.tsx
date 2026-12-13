@@ -1,0 +1,81 @@
+import type { Metadata, Viewport } from "next";
+import { Fraunces, Geist_Mono, Inter_Tight } from "next/font/google";
+import { Footer } from "@/components/footer";
+import { Header } from "@/components/header";
+import { JsonLd } from "@/components/json-ld";
+import { RevealObserver } from "@/components/reveal-observer";
+import { practices, site } from "@/lib/content";
+import "./globals.css";
+
+const fraunces = Fraunces({ subsets: ["latin"], axes: ["SOFT", "WONK", "opsz"], style: ["normal", "italic"], variable: "--font-fraunces" });
+const inter = Inter_Tight({ subsets: ["latin"], variable: "--font-inter" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: {
+    default: "Fourfront | Creative studio for film, motion & experiential design",
+    template: "%s | Fourfront",
+  },
+  description: site.description,
+  applicationName: "Fourfront",
+  authors: [{ name: site.founder }],
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", siteName: "Fourfront", locale: "en_US", url: "/" },
+  twitter: { card: "summary_large_image", site: "@fourfront_" },
+  robots: { index: true, follow: true },
+};
+
+export const viewport: Viewport = { themeColor: "#0b0f3a" };
+
+const orgId = `${site.url}/#organization`;
+
+const structured = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": orgId,
+      name: "Fourfront",
+      url: site.url,
+      logo: `${site.url}/media/brand/full-logo.svg`,
+      description: site.description,
+      foundingDate: site.founded,
+      founder: { "@type": "Person", name: site.founder, jobTitle: "Founder & Creative Director" },
+      areaServed: "US",
+      slogan: site.tagline,
+      sameAs: Object.values(site.social),
+      knowsAbout: ["Film production", "Animation", "Motion graphics", "Projection mapping", "Experiential design", "Brand development", "Creative direction", "Creative workflow consulting"],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Fourfront services",
+        itemListElement: practices.map((p) => ({
+          "@type": "OfferCatalog",
+          name: p.name,
+          itemListElement: p.services.map((s) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: s.name, description: s.summary, url: `${site.url}/services#${s.slug}` },
+          })),
+        })),
+      },
+    },
+    { "@type": "WebSite", "@id": `${site.url}/#website`, url: site.url, name: "Fourfront", publisher: { "@id": orgId } },
+  ],
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${fraunces.variable} ${inter.variable} ${mono.variable}`}>
+      <body>
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-ink">
+          Skip to content
+        </a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        <RevealObserver />
+        <JsonLd data={structured} />
+      </body>
+    </html>
+  );
+}

@@ -1,7 +1,9 @@
-_site
 .DS_Store
-.jekyll-cache
-.jekyll-metadata
 node_modules
-.bundle/
-vendor/
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+.env*.local
+.env
+AGENTS.md
