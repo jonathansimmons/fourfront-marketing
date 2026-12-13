@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Cta } from "@/components/cta";
+import { JsonLd } from "@/components/json-ld";
 import { Faq } from "@/components/faq";
 import { ElementsAssemble } from "@/components/home/elements-assemble";
 import { Hero } from "@/components/home/hero";
@@ -8,6 +9,14 @@ import { JourneyRoute } from "@/components/home/journey-route";
 import { WorkStrip } from "@/components/home/work-strip";
 import { Eyebrow, SectionHead, accentBg, accentText } from "@/components/ui";
 import { clients, faqs, practices, site } from "@/lib/content";
+import { pageLd, pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta({
+  absolute: true,
+  title: "Fourfront | Creative studio for film, motion & experiential design",
+  description: site.description,
+  path: "/",
+});
 
 export default function Home() {
   return (
@@ -34,6 +43,7 @@ export default function Home() {
         </div>
       </section>
       <Cta />
+      <JsonLd data={pageLd({ path: "/", name: "Fourfront", description: site.description })} />
     </>
   );
 }

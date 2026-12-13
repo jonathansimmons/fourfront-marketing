@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { orgId, pageLd, pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Cta } from "@/components/cta";
 import { ServiceScroller } from "@/components/service-scroller";
@@ -6,12 +6,12 @@ import { JsonLd } from "@/components/json-ld";
 import { Eyebrow, PageHero, accentBg, accentText } from "@/components/ui";
 import { journey, practices, site } from "@/lib/content";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Services: film, motion, experiential design & creative consulting",
   description:
     "Fourfront produces film, animation, projection mapping, experiential spaces, and brand campaigns, and consults on outsourcing strategy, for-hire creative direction, and creative workflow.",
-  alternates: { canonical: "/services" },
-};
+  path: "/services",
+});
 
 
 export default function Services() {
@@ -80,20 +80,23 @@ export default function Services() {
       <Cta title="Not sure which you need?" body="Most people aren’t. Tell us what you’re trying to do and we’ll recommend the lightest path that gets you there." />
 
       <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@graph": practices.flatMap((p) =>
+        data={pageLd({
+          path: "/services",
+          name: "Fourfront services",
+          description: "Film, motion, experiential design, brand, and creative consulting services from Fourfront.",
+          crumbs: [{ name: "Services", path: "/services" }],
+          extra: practices.flatMap((p) =>
             p.services.map((s) => ({
               "@type": "Service",
               "@id": `${site.url}/services#${s.slug}`,
               name: s.name,
               serviceType: p.name,
               description: s.body,
-              provider: { "@id": `${site.url}/#organization` },
-              areaServed: "US",
+              provider: { "@id": orgId },
+              areaServed: { "@type": "Country", name: "United States" },
             })),
           ),
-        }}
+        })}
       />
     </>
   );

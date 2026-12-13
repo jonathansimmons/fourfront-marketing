@@ -8,6 +8,7 @@ import { Header } from "@/components/header";
 import { JsonLd } from "@/components/json-ld";
 import { RevealObserver } from "@/components/reveal-observer";
 import { practices, site } from "@/lib/content";
+import { founderId, orgId, websiteId } from "@/lib/seo";
 import "./globals.css";
 
 const fraunces = Fraunces({ subsets: ["latin"], axes: ["SOFT", "WONK", "opsz"], style: ["normal", "italic"], variable: "--font-fraunces" });
@@ -24,14 +25,13 @@ export const metadata: Metadata = {
   applicationName: "Fourfront",
   authors: [{ name: site.founder }],
   alternates: { canonical: "/" },
-  openGraph: { type: "website", siteName: "Fourfront", locale: "en_US", url: "/" },
+  openGraph: { type: "website", siteName: "Fourfront", locale: "en_US" },
   twitter: { card: "summary_large_image", site: "@fourfront_" },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = { themeColor: "#0b0f3a" };
 
-const orgId = `${site.url}/#organization`;
 
 const structured = {
   "@context": "https://schema.org",
@@ -41,11 +41,24 @@ const structured = {
       "@id": orgId,
       name: "Fourfront",
       url: site.url,
-      logo: `${site.url}/media/brand/full-logo.svg`,
+      logo: { "@type": "ImageObject", url: `${site.url}/media/brand/logo-512.png`, width: 512, height: 512 },
+      image: `${site.url}/opengraph-image`,
       description: site.description,
       foundingDate: site.founded,
-      founder: { "@type": "Person", name: site.founder, jobTitle: "Founder & Creative Director" },
-      areaServed: "US",
+      founder: {
+        "@type": "Person",
+        "@id": founderId,
+        name: site.founder,
+        jobTitle: "Founder & Creative Director",
+        worksFor: { "@id": orgId },
+        url: `${site.url}/about`,
+        knowsAbout: ["Creative direction", "Project management", "Storytelling", "Animation"],
+      },
+      location: [
+        { "@type": "Place", name: "Colorado", address: { "@type": "PostalAddress", addressRegion: "CO", addressCountry: "US" } },
+        { "@type": "Place", name: "Los Angeles", address: { "@type": "PostalAddress", addressLocality: "Los Angeles", addressRegion: "CA", addressCountry: "US" } },
+      ],
+      areaServed: { "@type": "Country", name: "United States" },
       slogan: site.tagline,
       sameAs: Object.values(site.social),
       knowsAbout: ["Film production", "Animation", "Motion graphics", "Projection mapping", "Experiential design", "Brand development", "Creative direction", "Creative workflow consulting"],
@@ -62,7 +75,7 @@ const structured = {
         })),
       },
     },
-    { "@type": "WebSite", "@id": `${site.url}/#website`, url: site.url, name: "Fourfront", publisher: { "@id": orgId } },
+    { "@type": "WebSite", "@id": websiteId, url: site.url, name: "Fourfront", inLanguage: "en-US", publisher: { "@id": orgId } },
   ],
 };
 

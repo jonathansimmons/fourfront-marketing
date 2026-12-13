@@ -27,7 +27,8 @@ export function LoopVideo({ src, poster, label, className }: { src: string; post
       playsInline
       autoPlay
       preload="metadata"
-      aria-label={label}
+      aria-label={label || undefined}
+      aria-hidden={label ? undefined : true}
     />
   );
 }

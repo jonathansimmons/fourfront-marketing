@@ -44,7 +44,7 @@ export function Footer() {
 function FooterCol({ title, links }: { title: string; links: { href: string; label: string }[] }) {
   return (
     <div>
-      <h2 className="eyebrow text-bone/50">{title}</h2>
+      <p className="eyebrow text-bone/50">{title}</p>
       <ul className="mt-4 space-y-2.5 text-sm">
         {links.map((l) => (
           <li key={l.href + l.label}>

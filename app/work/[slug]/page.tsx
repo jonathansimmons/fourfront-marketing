@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { orgId, pageLd, pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Cta } from "@/components/cta";
@@ -20,13 +21,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const w = work.find((x) => x.slug === slug);
   if (!w) return {};
-  const image = w.hero.kind === "image" ? w.hero.src : w.hero.poster;
-  return {
+  return pageMeta({
     title: `${w.title}: ${w.client} case study`,
     description: w.summary,
-    alternates: { canonical: `/work/${w.slug}` },
-    openGraph: { type: "article", title: `${w.title} | Fourfront`, description: w.summary, images: [image] },
-  };
+    path: `/work/${w.slug}`,
+    image: { url: `/media/og/${w.slug}.jpg`, alt: w.hero.alt },
+  });
 }
 
 export default async function CaseStudyPage({ params }: Props) {
@@ -76,7 +76,10 @@ export default async function CaseStudyPage({ params }: Props) {
         <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12">
           <aside className="lg:col-span-4">
             <div className="lg:sticky lg:top-32">
-              <Eyebrow className="text-navy/70">Outcomes</Eyebrow>
+              <h2 className="eyebrow flex items-center gap-3 text-navy/70">
+                <span className="h-px w-8 bg-current opacity-50" />
+                Results
+              </h2>
               <ul className="mt-6 space-y-6">
                 {w.outcomes.map((o) => (
                   <li key={o.label} className="border-t border-ink/15 pt-4" data-reveal>
@@ -112,7 +115,10 @@ export default async function CaseStudyPage({ params }: Props) {
 
       <section className="bg-paper py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <Eyebrow className="text-navy/70">Behind the scenes</Eyebrow>
+          <h2 className="eyebrow flex items-center gap-3 text-navy/70">
+            <span className="h-px w-8 bg-current opacity-50" />
+            Behind the scenes
+          </h2>
           <div className="mt-10 columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
             {w.gallery.map((m, i) => (
               <Parallax key={m.src + i} speed={[0.06, 0.16, 0.1][i % 3]} className="break-inside-avoid">
@@ -141,32 +147,33 @@ export default async function CaseStudyPage({ params }: Props) {
       <Cta />
 
       <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@graph": [
+        data={pageLd({
+          path: `/work/${w.slug}`,
+          name: `${w.title}: ${w.client} case study`,
+          description: w.summary,
+          crumbs: [
+            { name: "Work", path: "/work" },
+            { name: w.title, path: `/work/${w.slug}` },
+          ],
+          extra: [
             {
               "@type": "CreativeWork",
               "@id": `${url}#work`,
               name: w.title,
               headline: `${w.title}: ${w.client}`,
               abstract: w.summary,
+              text: [...w.challenge, ...w.approach, w.result].join(" "),
               url,
-              image: `${site.url}${w.hero.kind === "image" ? w.hero.src : w.hero.poster}`,
-              creator: { "@id": `${site.url}/#organization` },
+              image: `${site.url}/media/og/${w.slug}.jpg`,
+              creator: { "@id": orgId },
               sourceOrganization: { "@type": "Organization", name: w.client },
-              locationCreated: w.location,
-              temporalCoverage: w.years.replace("–", "/"),
+              locationCreated: { "@type": "Place", name: w.location },
+              dateCreated: w.years.slice(0, 4),
               keywords: w.disciplines.join(", "),
-            },
-            {
-              "@type": "BreadcrumbList",
-              itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Work", item: `${site.url}/work` },
-                { "@type": "ListItem", position: 2, name: w.title, item: url },
-              ],
+              mainEntityOfPage: { "@id": `${url}#webpage` },
             },
           ],
-        }}
+        })}
       />
     </article>
   );

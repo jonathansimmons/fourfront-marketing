@@ -1,14 +1,16 @@
-import type { Metadata } from "next";
+import { pageLd, pageMeta } from "@/lib/seo";
 import { Cta } from "@/components/cta";
+import { JsonLd } from "@/components/json-ld";
+import { site, work } from "@/lib/content";
 import { PageHero } from "@/components/ui";
 import { WorkIndex } from "@/components/work-index";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Work: film, projection mapping & animation case studies",
   description:
-    "Case studies from Fourfront: five years of ARC Conference atmosphere, a cinematic Easter film delivered 25% under budget, and remote-produced content for Medtronic and Walmart.",
-  alternates: { canonical: "/work" },
-};
+    "Fourfront case studies: five years of ARC Conference atmosphere, a cinematic Easter film made for 25% less than the year before, and remote-produced content for Medtronic and Walmart.",
+  path: "/work",
+});
 
 export default function WorkPage() {
   return (
@@ -25,6 +27,22 @@ export default function WorkPage() {
         </div>
       </section>
       <Cta title="Your story could be next." />
+      <JsonLd
+        data={pageLd({
+          type: "CollectionPage",
+          path: "/work",
+          name: "Fourfront case studies",
+          description: "Selected film, motion, projection mapping, and experiential work by Fourfront.",
+          crumbs: [{ name: "Work", path: "/work" }],
+          extra: [
+            {
+              "@type": "ItemList",
+              "@id": `${site.url}/work#list`,
+              itemListElement: work.map((w, i) => ({ "@type": "ListItem", position: i + 1, url: `${site.url}/work/${w.slug}`, name: w.title })),
+            },
+          ],
+        })}
+      />
     </>
   );
 }

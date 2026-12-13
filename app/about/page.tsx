@@ -1,17 +1,18 @@
-import type { Metadata } from "next";
+import { pageLd, pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { Cta } from "@/components/cta";
+import { JsonLd } from "@/components/json-ld";
 import { Mark } from "@/components/logo";
 import { Button, Eyebrow, accentBg } from "@/components/ui";
 import { UnboxHero } from "@/components/unbox-hero";
-import { elements, site } from "@/lib/content";
+import { elements, practices, site } from "@/lib/content";
 
-export const metadata: Metadata = {
-  title: "Studio: who we are and how we work",
+export const metadata = pageMeta({
+  title: "About the studio: founder, principles & the four elements",
   description:
-    "Fourfront was founded in 2018 by Andrew Friedrichs. We hold every project to four standards: honesty, innovation, quality, and measurability. Meet the studio and the principles behind it.",
-  alternates: { canonical: "/about" },
-};
+    "Fourfront is a creative studio founded in 2018 by Andrew Friedrichs, based in Colorado and Los Angeles. Every project is held to four standards: honesty, innovation, quality, and measurability.",
+  path: "/about",
+});
 
 const principles = [
   { t: "Put people first.", b: "Compassion comes first in every interaction, and every creative decision is made the same way." },
@@ -106,7 +107,31 @@ export default function About() {
         </div>
       </section>
 
+      <section aria-labelledby="glance" className="bg-paper py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <h2 id="glance" className="display text-[clamp(2rem,4vw,3.2rem)] leading-none">
+            Fourfront at a glance
+          </h2>
+          <dl className="mt-10 grid gap-px overflow-hidden rounded-2xl bg-ink/10 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              ["What we are", "Fourfront is a creative studio that makes film, motion, and immersive experiences, and consults on creative strategy and workflow."],
+              ["Founded", `Founded in ${site.founded} by ${site.founder}, a creative director with nearly a decade of in-house experience at churches and a nonprofit.`],
+              ["Where we are", `Based in ${site.locations.join(" and ")}, working with organizations across the United States.`],
+              ["What we make", practices[0].services.map((s) => s.name).join(", ") + "."],
+              ["How we consult", practices[1].services.map((s) => s.name).join(", ") + "."],
+              ["Who we work with", "Churches and ministries, nonprofits, conferences and events, and corporate teams."],
+            ].map(([k, v]) => (
+              <div key={k} className="bg-bone p-7">
+                <dt className="eyebrow text-ink/50">{k}</dt>
+                <dd className="mt-3 text-lg leading-relaxed text-ink/80">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
       <Cta title="Welcome to the Fourfront." body="Interested in working with us? We’d love to hear where you’re headed." />
+      <JsonLd data={pageLd({ type: "AboutPage", path: "/about", name: "About Fourfront", description: "Who Fourfront is, who founded it, and the principles behind the work.", crumbs: [{ name: "About", path: "/about" }] })} />
     </>
   );
 }

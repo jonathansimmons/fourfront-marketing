@@ -7,6 +7,7 @@ export const site = {
   description:
     "Fourfront is a creative studio that produces film, motion, and immersive experiences, and gives organizations the creative direction and workflow to keep making great work.",
   founded: "2018",
+  updated: "2026-12-13",
   founder: "Andrew Friedrichs",
   locations: ["Colorado", "Los Angeles"],
   social: {
@@ -328,6 +329,19 @@ export const faqs: { q: string; a: string; home?: boolean }[] = [
     home: true,
   },
   {
+    q: "Where is Fourfront based?",
+    a: "Fourfront is based in Colorado and Los Angeles and works with organizations across the United States. Many projects are produced remotely. For Medtronic, ten video modules were made with no in-person shoots.",
+    home: true,
+  },
+  {
+    q: "What is projection mapping, and do you do it?",
+    a: "Projection mapping uses projectors and custom animation to turn buildings, walls, and objects into moving displays that fit their exact shape. Yes, we design and produce it. For ARC Conference we created a two-hour projection-mapped show across a venue’s exterior walls, synced to music, plus installations on dimensional surfaces.",
+  },
+  {
+    q: "Can you produce video remotely?",
+    a: "Yes. When in-person production isn’t possible, we ship recording kits, make step-by-step instructional videos so your people can run the equipment themselves, and direct interviews over video calls. That’s how we delivered ten modules for Medtronic.",
+  },
+  {
     q: "Can we really hire a creative director on a contract basis?",
     a: "Yes. People in our network thrive as creative directors. They join your organization on retainer or per project to drive the work in service of your vision, with clear expectations and communication.",
     home: true,
@@ -335,7 +349,6 @@ export const faqs: { q: string; a: string; home?: boolean }[] = [
   {
     q: "We’re about to hire our first creative employee. Is that the right move?",
     a: "It might be. Outsourcing can also be a sustainable and very effective option. Tell us about your budget, goals, and the role you have in mind, and we’ll help you think the decision through.",
-    home: true,
   },
   {
     q: "What does an outsourcing consultation look like?",

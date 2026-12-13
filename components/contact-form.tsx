@@ -7,6 +7,9 @@ const interests = [...practices.flatMap((p) => p.services.map((s) => s.name)), "
 
 type State = "idle" | "sending" | "sent" | "error";
 
+// Preview deployments (e.g. on Vercel) have no Netlify Forms backend.
+const DEMO = process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_DEMO_FORM === "1";
+
 // Submits to Netlify Forms; the matching static form lives in public/__forms.html.
 export function ContactForm() {
   const [state, setState] = useState<State>("idle");
@@ -18,8 +21,8 @@ export function ContactForm() {
     const body = new URLSearchParams();
     data.forEach((v, k) => body.append(k, String(v)));
     try {
-      if (process.env.NODE_ENV !== "production") {
-        console.info("[contact] dev mode, not sent:", Object.fromEntries(body));
+      if (DEMO) {
+        console.info("[contact] preview mode, not sent:", Object.fromEntries(body));
         await new Promise((r) => setTimeout(r, 600));
       } else {
         const res = await fetch("/__forms.html", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() });
@@ -37,6 +40,7 @@ export function ContactForm() {
         <p className="eyebrow">Message received</p>
         <p className="display mt-4 text-5xl leading-none">Thank you. Your journey starts here.</p>
         <p className="mt-6 max-w-md text-lg text-ink/75">We’ll be in touch soon to set up a conversation.</p>
+        {DEMO && <p className="eyebrow mt-8 text-ink/60">Preview site: this message was not sent.</p>}
       </div>
     );
   }

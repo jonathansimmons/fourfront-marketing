@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageLd, pageMeta } from "@/lib/seo";
 import { ContactForm } from "@/components/contact-form";
 import { Terrain } from "@/components/fx/terrain";
 import { Faq } from "@/components/faq";
@@ -6,12 +6,12 @@ import { JsonLd } from "@/components/json-ld";
 import { Eyebrow, Lines } from "@/components/ui";
 import { faqs, site } from "@/lib/content";
 
-export const metadata: Metadata = {
-  title: "Start a project",
+export const metadata = pageMeta({
+  title: "Contact: start a film, motion or experiential project",
   description:
-    "Tell Fourfront what you’re trying to make or fix: film, motion, experiential, brand, or creative workflow. Plus answers to common questions about our consultations and creative direction.",
-  alternates: { canonical: "/contact" },
-};
+    "Tell Fourfront what you’re trying to make or fix: film, motion, projection mapping, experiential, brand, or creative workflow. Plus straight answers to common questions about how we work.",
+  path: "/contact",
+});
 
 export default function Contact() {
   return (
@@ -56,11 +56,20 @@ export default function Contact() {
       </section>
 
       <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-        }}
+        data={pageLd({
+          type: "ContactPage",
+          path: "/contact",
+          name: "Start a project with Fourfront",
+          description: "Contact Fourfront about film, motion, experiential, brand, or creative consulting work.",
+          crumbs: [{ name: "Contact", path: "/contact" }],
+          extra: [
+            {
+              "@type": "FAQPage",
+              "@id": `${site.url}/contact#faq`,
+              mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+            },
+          ],
+        })}
       />
     </>
   );

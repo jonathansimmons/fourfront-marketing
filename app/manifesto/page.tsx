@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
+import { pageLd, pageMeta } from "@/lib/seo";
 import { ScrubText } from "@/components/fx/scroll-fx";
 import { Terrain } from "@/components/fx/terrain";
+import { JsonLd } from "@/components/json-ld";
 import { Mark } from "@/components/logo";
 import { Button, Lines } from "@/components/ui";
 
-export const metadata: Metadata = {
-  title: "Manifesto: welcome to the Fourfront",
+export const metadata = pageMeta({
+  title: "Manifesto: the edge of the map",
   description:
-    "When you have a goal you don’t know how to reach, you’ve reached the fourfront: the edge of uncharted territory. Our manifesto on the creative journey and the four elements of well-developed creativity.",
-  alternates: { canonical: "/manifesto" },
-};
+    "Why Fourfront exists: when you have a goal you don’t know how to reach, you’ve reached the fourfront, the edge of uncharted territory. Our manifesto on the creative journey and the four elements of well-developed creativity.",
+  path: "/manifesto",
+});
 
 const P = ({ children }: { children: React.ReactNode }) => <ScrubText className="text-xl leading-[1.7] text-bone sm:text-2xl sm:leading-[1.65]">{children}</ScrubText>;
 
@@ -59,6 +60,7 @@ export default function Manifesto() {
           <Button href="/contact">Start your journey</Button>
         </div>
       </div>
+      <JsonLd data={pageLd({ path: "/manifesto", name: "The Fourfront manifesto", description: "Why Fourfront exists, and the four elements of well-developed creativity.", crumbs: [{ name: "Manifesto", path: "/manifesto" }] })} />
     </article>
   );
 }

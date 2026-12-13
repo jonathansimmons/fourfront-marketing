@@ -74,7 +74,6 @@ export function MarkMosaic({ className = "" }: { className?: string }) {
               alt={t.media.alt}
               width={t.media.image!.w}
               height={t.media.image!.h}
-              priority
               sizes="(min-width: 1024px) 18vw, 30vw"
               className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110"
             />
