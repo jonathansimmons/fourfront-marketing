@@ -14,6 +14,7 @@ const legacy: Record<string, string> = {
 
 const nextConfig: NextConfig = {
   devIndicators: false,
+  allowedDevOrigins: ["*.prt.dev", "*.gtltunnel.dev"],
   images: { formats: ["image/avif", "image/webp"] },
   async redirects() {
     return Object.entries(legacy).map(([source, destination]) => ({ source, destination, permanent: true }));

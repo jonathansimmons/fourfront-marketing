@@ -27,8 +27,10 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
       <div
-        className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl border px-4 py-3 text-bone transition-all duration-500 sm:px-6 ${
-          scrolled || open ? "border-white/10 bg-ink/85 shadow-2xl shadow-ink/30 backdrop-blur-xl" : "border-transparent bg-transparent"
+        className={`mx-auto flex items-center justify-between rounded-2xl border px-4 text-bone transition-all duration-500 ease-out sm:px-6 ${
+          scrolled || open
+            ? "max-w-5xl border-white/15 bg-ink-2/90 py-2 shadow-[0_18px_50px_-12px_rgba(5,8,40,.65)] ring-1 ring-black/20 backdrop-blur-xl backdrop-saturate-150"
+            : "max-w-7xl border-transparent bg-transparent py-3"
         }`}
       >
         <Link href="/" className="relative z-10 text-[1.35rem] sm:text-[1.5rem]" aria-label="Fourfront home">

@@ -89,17 +89,17 @@
 }
 
 /* Scroll reveal */
-[data-reveal] {
+/* Hidden only once JS is confirmed running (see layout), so content never depends on it. */
+[data-js] [data-reveal]:not([data-in]) {
   opacity: 0;
+  transform: translateY(28px);
+}
+[data-reveal] {
   transform: translateY(28px);
   transition:
     opacity 900ms var(--ease-out-expo),
     transform 1100ms var(--ease-out-expo);
   transition-delay: var(--d, 0ms);
-}
-[data-reveal][data-in] {
-  opacity: 1;
-  transform: none;
 }
 .mask-line {
   display: block;
@@ -109,13 +109,11 @@
 }
 .mask-line > span {
   display: inline-block;
-  transform: translateY(105%);
   transition: transform 1200ms var(--ease-out-expo);
   transition-delay: var(--d, 0ms);
 }
-[data-in] .mask-line > span,
-.mask-line[data-in] > span {
-  transform: none;
+[data-js] [data-reveal]:not([data-in]) .mask-line > span {
+  transform: translateY(105%);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -7,6 +7,7 @@ import { useEffect } from "react";
 export function RevealObserver() {
   const pathname = usePathname();
   useEffect(() => {
+    (window as unknown as { __ffReveal?: boolean }).__ffReveal = true;
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
