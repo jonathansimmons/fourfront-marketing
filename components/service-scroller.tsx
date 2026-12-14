@@ -38,7 +38,7 @@ export function ServiceScroller({ practice, index }: { practice: Practice; index
               <Media media={x.media} decorative sizes="40vw" className={`transition-transform duration-[1400ms] ${i === active ? "scale-100" : "scale-110"}`} />
             </div>
           ))}
-          <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between bg-gradient-to-t from-ink/90 to-transparent p-6 pt-24 text-bone">
+          <div className={`absolute inset-x-0 bottom-0 z-10 flex items-end justify-between bg-gradient-to-t from-ink/90 to-transparent p-6 pt-24 text-bone ${index ? "" : "ps-[max(1.5rem,calc(var(--leaf)*.5))]"}`}>
             <div>
               <p className="eyebrow text-bone/60">
                 {index + 1}.{active + 1} / {index + 1}.{practice.services.length}

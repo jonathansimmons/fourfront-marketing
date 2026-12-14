@@ -8,6 +8,7 @@ type Tile = {
   tint: string;
   style: React.CSSProperties;
   radius: string;
+  labelTop?: boolean; // the bottom-left corner is rounded away, so the label sits top-left
   media: { video?: { src: string; poster: string }; image?: { src: string; w: number; h: number }; alt: string };
 };
 
@@ -27,6 +28,7 @@ const tiles: Tile[] = [
     tint: "bg-teal",
     style: box(0, 0, 14, 14),
     radius: "4px 34.9% 4px 34.9%",
+    labelTop: true,
     media: { video: { src: "/media/work/adeption/loop-map.mp4", poster: "/media/work/adeption/loop-map.jpg" }, alt: "Animated fold-out map from a Medtronic motion package" },
   },
   {
@@ -35,6 +37,7 @@ const tiles: Tile[] = [
     tint: "bg-gold",
     style: box(16.67, 0, 14, 30.66),
     radius: "4px 4px 4px 34.9% / 4px 4px 4px 15.9%",
+    labelTop: true,
     media: { image: { src: "/media/work/taras/portrait.webp", w: 1200, h: 1800 }, alt: "Filming Tara’s Story for Mountain Springs Church" },
   },
   {
@@ -79,7 +82,7 @@ export function MarkMosaic({ className = "" }: { className?: string }) {
             />
           )}
           <span className={`absolute inset-0 ${t.tint} opacity-40 mix-blend-multiply transition duration-500 group-hover:opacity-0`} />
-          <span className="eyebrow absolute bottom-2 left-2 hidden rounded-full bg-ink/70 px-2.5 py-1 text-[0.6rem] text-bone backdrop-blur sm:block">
+          <span className={`eyebrow absolute ${t.labelTop ? "top-2" : "bottom-2"} left-2 hidden rounded-full bg-ink/70 px-2.5 py-1 text-[0.6rem] text-bone backdrop-blur sm:block`}>
             {t.label}
           </span>
         </Link>

@@ -86,7 +86,7 @@ function Thesis() {
         <div className="lg:col-span-5" data-reveal style={{ ["--d" as string]: "200ms" }}>
           <div className="leaf relative aspect-[4/5] overflow-hidden bg-ink">
             <Image src="/media/work/taras/seated.webp" alt="Tara seated on a fabric-draped set during filming" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
-            <div className="absolute inset-x-4 bottom-4 rounded-xl bg-ink/80 p-4 text-bone backdrop-blur">
+            <div className="absolute right-4 bottom-4 left-[max(1rem,calc(var(--leaf)*.6))] rounded-xl bg-ink/80 p-4 text-bone backdrop-blur">
               <p className="eyebrow text-gold">Tara’s Story · 2022</p>
               <p className="mt-1 text-sm text-bone/80">Two shoot days, one room, 25% under the previous year’s budget.</p>
             </div>

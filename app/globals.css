@@ -69,11 +69,15 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
+/* --leaf is the big corner's radius; content near that corner pads by a share of it. */
+:root {
+  --leaf: clamp(3rem, 9vw, 8rem);
+}
 @utility leaf {
-  border-radius: 0.5rem 0.5rem 0.5rem clamp(3rem, 9vw, 8rem);
+  border-radius: 0.5rem 0.5rem 0.5rem var(--leaf);
 }
 @utility leaf-r {
-  border-radius: 0.5rem clamp(3rem, 9vw, 8rem) 0.5rem 0.5rem;
+  border-radius: 0.5rem var(--leaf) 0.5rem 0.5rem;
 }
 @utility grain {
   position: relative;
